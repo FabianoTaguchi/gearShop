@@ -8,17 +8,17 @@ from uuid import uuid4
 from decimal import Decimal
 
 app = Flask(__name__)
-app.secret_key = 'chave_super_secreta_fixa_gearshop'
+app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-gearshop')
 app.permanent_session_lifetime = timedelta(days=7)
 
 # ------------------------------------
 # CONFIGURAÇÃO DO BANCO
 # ------------------------------------
 db_config = {
-    "host": "localhost",
-    "user": "root",
-    "password": "root",
-    "database": "gearshop"
+    "host": os.environ.get("DB_HOST", "localhost"),
+    "user": os.environ.get("DB_USER", "root"),
+    "password": os.environ.get("DB_PASSWORD", "root"),
+    "database": os.environ.get("DB_NAME", "gearshop")
 }
 
 def get_db_connection():
