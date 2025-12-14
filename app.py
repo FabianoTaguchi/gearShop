@@ -26,8 +26,10 @@ def get_db_connection():
 
 # ------------------------------------
 # CONFIGURAÇÃO DE UPLOAD
+# Usa caminho absoluto para funcionar em WSGI (PythonAnywhere)
 # ------------------------------------
-UPLOAD_FOLDER = 'static/uploads'
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+UPLOAD_FOLDER = os.path.join(BASE_DIR, 'static', 'uploads')
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
